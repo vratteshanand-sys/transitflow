@@ -1,13 +1,33 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Heart, Share2 } from "lucide-react";
 import type { Journey } from "@/lib/journeys";
 import { StatusBadge } from "@/components/StatusBadge";
 import { TransitIcon } from "@/components/TransitIcon";
+import { formatSydneyTime, minutesFromNow } from "@/lib/time";
+
+const TICK_MS = 30_000;
 
 export function JourneyCard({ journey }: { journey: Journey }) {
   const [favourited, setFavourited] = useState(false);
+  const [now, setNow] = useState(() => new Date());
+  const [times] = useState(() => {
+    const mountTime = new Date();
+    return {
+      departure: new Date(mountTime.getTime() + journey.departsInMinutes * 60_000),
+      arrival: new Date(
+        mountTime.getTime() + (journey.departsInMinutes + journey.durationMinutes) * 60_000
+      ),
+    };
+  });
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), TICK_MS);
+    return () => clearInterval(id);
+  }, []);
+
+  const minutesUntilDeparture = minutesFromNow(times.departure, now);
 
   return (
     <div className="rounded-card border border-border bg-background-secondary p-4 shadow-soft transition-shadow hover:shadow-card">
@@ -27,13 +47,18 @@ export function JourneyCard({ journey }: { journey: Journey }) {
       </div>
 
       <div className="mt-4 flex items-center justify-between">
-        <div className="flex items-baseline gap-2">
-          <span className="text-title font-semibold">{journey.departure}</span>
+        <div suppressHydrationWarning className="flex items-baseline gap-2">
+          <span className="text-title font-semibold">{formatSydneyTime(times.departure)}</span>
           <span className="text-foreground/40">&rarr;</span>
-          <span className="text-title font-semibold">{journey.arrival}</span>
+          <span className="text-title font-semibold">{formatSydneyTime(times.arrival)}</span>
         </div>
         <span className="text-small text-foreground/60">{journey.durationMinutes} min</span>
       </div>
+
+      <p suppressHydrationWarning className="mt-1 text-caption text-foreground/50">
+        {minutesUntilDeparture <= 0 ? "Departing now" : `Departs in ${minutesUntilDeparture} min`}{" "}
+        &middot; Sydney time
+      </p>
 
       <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
         <span className="text-small font-medium text-foreground/70">{journey.fare}</span>
