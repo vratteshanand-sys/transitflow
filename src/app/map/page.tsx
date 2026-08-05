@@ -1,4 +1,5 @@
 import { MapPin } from "lucide-react";
+import { LocationFinder } from "@/components/LocationFinder";
 
 export default function MapPage() {
   return (
@@ -8,7 +9,9 @@ export default function MapPage() {
         <p className="mt-1 text-body text-foreground/60">See what&apos;s moving around you.</p>
       </div>
 
-      <div className="flex min-h-[60vh] flex-1 items-center justify-center rounded-map border border-border bg-background-tertiary text-foreground/40">
+      <LocationFinder />
+
+      <div className="flex min-h-[50vh] flex-1 items-center justify-center rounded-map border border-border bg-background-tertiary text-foreground/40">
         <div className="flex flex-col items-center gap-2">
           <MapPin strokeWidth={2} size={28} />
           <p className="text-small">Live map view coming soon</p>

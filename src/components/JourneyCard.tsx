@@ -27,7 +27,11 @@ export function JourneyCard({ journey }: { journey: Journey }) {
     return () => clearInterval(id);
   }, []);
 
-  const minutesUntilDeparture = minutesFromNow(times.departure, now);
+  const isDelayed = journey.status === "delayed" && Boolean(journey.delayMinutes);
+  const actualDeparture = isDelayed
+    ? new Date(times.departure.getTime() + (journey.delayMinutes ?? 0) * 60_000)
+    : times.departure;
+  const minutesUntilDeparture = minutesFromNow(actualDeparture, now);
 
   return (
     <div className="rounded-card border border-border bg-background-secondary p-4 shadow-soft transition-shadow hover:shadow-card">
@@ -48,7 +52,18 @@ export function JourneyCard({ journey }: { journey: Journey }) {
 
       <div className="mt-4 flex items-center justify-between">
         <div suppressHydrationWarning className="flex items-baseline gap-2">
-          <span className="text-title font-semibold">{formatSydneyTime(times.departure)}</span>
+          {isDelayed ? (
+            <>
+              <span className="text-body text-foreground/40 line-through">
+                {formatSydneyTime(times.departure)}
+              </span>
+              <span className="text-title font-semibold text-warning">
+                {formatSydneyTime(actualDeparture)}
+              </span>
+            </>
+          ) : (
+            <span className="text-title font-semibold">{formatSydneyTime(times.departure)}</span>
+          )}
           <span className="text-foreground/40">&rarr;</span>
           <span className="text-title font-semibold">{formatSydneyTime(times.arrival)}</span>
         </div>

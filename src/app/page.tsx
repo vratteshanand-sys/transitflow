@@ -1,7 +1,10 @@
 import { MapPin } from "lucide-react";
+import { AlertsSummaryCard } from "@/components/AlertsSummaryCard";
 import { DashboardHeader } from "@/components/DashboardHeader";
 import { JourneyCard } from "@/components/JourneyCard";
+import { QuickShortcuts } from "@/components/QuickShortcuts";
 import { SearchBar } from "@/components/SearchBar";
+import { WeatherCard } from "@/components/WeatherCard";
 import { journeys } from "@/lib/journeys";
 
 export default function Home() {
@@ -11,6 +14,12 @@ export default function Home() {
         <DashboardHeader />
 
         <SearchBar />
+
+        <QuickShortcuts />
+
+        <WeatherCard />
+
+        <AlertsSummaryCard />
 
         <div>
           <h2 className="mb-3 text-subtitle font-semibold">Live departures</h2>
