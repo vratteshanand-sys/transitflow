@@ -14,8 +14,8 @@ export type Journey = {
   id: string;
   mode: TransitMode;
   line: string;
-  departure: string;
-  arrival: string;
+  /** Minutes from now that this service departs. Negative/small values read as "boarding" in the UI. */
+  departsInMinutes: number;
   durationMinutes: number;
   transfers: number;
   fare: string;
@@ -29,8 +29,7 @@ export const journeys: Journey[] = [
     id: "1",
     mode: "train",
     line: "T1 North Shore",
-    departure: "8:24 AM",
-    arrival: "9:02 AM",
+    departsInMinutes: 8,
     durationMinutes: 38,
     transfers: 0,
     fare: "$4.80",
@@ -41,8 +40,7 @@ export const journeys: Journey[] = [
     id: "2",
     mode: "metro",
     line: "Metro North West",
-    departure: "8:31 AM",
-    arrival: "9:10 AM",
+    departsInMinutes: 15,
     durationMinutes: 39,
     transfers: 1,
     fare: "$5.20",
@@ -54,8 +52,7 @@ export const journeys: Journey[] = [
     id: "3",
     mode: "bus",
     line: "Route 610X",
-    departure: "8:40 AM",
-    arrival: "9:15 AM",
+    departsInMinutes: 3,
     durationMinutes: 35,
     transfers: 0,
     fare: "$3.90",
@@ -66,8 +63,7 @@ export const journeys: Journey[] = [
     id: "4",
     mode: "light-rail",
     line: "L1 Dulwich Hill",
-    departure: "8:52 AM",
-    arrival: "9:30 AM",
+    departsInMinutes: 1,
     durationMinutes: 38,
     transfers: 1,
     fare: "$4.20",
