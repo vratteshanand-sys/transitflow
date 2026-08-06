@@ -11,7 +11,9 @@ export function AlertCard({ alert }: { alert: ServiceAlert }) {
   const { icon: Icon, className } = SEVERITY_CONFIG[alert.severity];
 
   return (
-    <div className={`flex gap-3 rounded-card border p-4 shadow-soft ${className}`}>
+    <div
+      className={`flex gap-3 rounded-card border p-4 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-card ${className}`}
+    >
       <Icon strokeWidth={2} size={20} className="mt-0.5 shrink-0" />
       <div>
         <p className="text-body font-semibold text-foreground">{alert.line}</p>

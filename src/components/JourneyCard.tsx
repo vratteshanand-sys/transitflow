@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Heart, Share2 } from "lucide-react";
 import type { Journey } from "@/lib/journeys";
 import { StatusBadge } from "@/components/StatusBadge";
-import { TransitIcon } from "@/components/TransitIcon";
+import { MODE_CONFIG, TransitIcon } from "@/components/TransitIcon";
 import { formatSydneyTime, minutesFromNow } from "@/lib/time";
 
 const TICK_MS = 30_000;
@@ -34,7 +34,9 @@ export function JourneyCard({ journey }: { journey: Journey }) {
   const minutesUntilDeparture = minutesFromNow(actualDeparture, now);
 
   return (
-    <div className="rounded-card border border-border bg-background-secondary p-4 shadow-soft transition-shadow hover:shadow-card">
+    <div
+      className={`group rounded-card border border-l-4 border-border bg-background-secondary p-4 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-card ${MODE_CONFIG[journey.mode].borderClassName}`}
+    >
       <div className="flex items-start justify-between gap-4">
         <div className="flex gap-3">
           <TransitIcon mode={journey.mode} />
@@ -81,7 +83,7 @@ export function JourneyCard({ journey }: { journey: Journey }) {
           <button
             type="button"
             aria-label="Share journey"
-            className="rounded-full p-2 text-foreground/50 hover:bg-background-tertiary hover:text-foreground"
+            className="rounded-full p-2 text-foreground/50 transition-transform hover:bg-background-tertiary hover:text-foreground active:scale-90"
           >
             <Share2 strokeWidth={2} size={18} />
           </button>
@@ -89,11 +91,16 @@ export function JourneyCard({ journey }: { journey: Journey }) {
             type="button"
             aria-label="Favourite journey"
             onClick={() => setFavourited((current) => !current)}
-            className={`rounded-full p-2 hover:bg-background-tertiary ${
+            className={`rounded-full p-2 transition-transform hover:bg-background-tertiary active:scale-90 ${
               favourited ? "text-error" : "text-foreground/50 hover:text-foreground"
             }`}
           >
-            <Heart strokeWidth={2} size={18} fill={favourited ? "currentColor" : "none"} />
+            <Heart
+              strokeWidth={2}
+              size={18}
+              fill={favourited ? "currentColor" : "none"}
+              className={favourited ? "scale-110 transition-transform" : "transition-transform"}
+            />
           </button>
         </div>
       </div>
