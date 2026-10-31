@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "TransitFlow",
     short_name: "TransitFlow",
-    description: "Find the best public transport route, live.",
+    description: "Explore Sydney transport with sample journeys and locally saved favourites.",
     start_url: "/",
     display: "standalone",
     background_color: "#f8fafc",

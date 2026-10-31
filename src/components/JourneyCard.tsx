@@ -7,10 +7,14 @@ import { StatusBadge } from "@/components/StatusBadge";
 import { MODE_CONFIG, TransitIcon } from "@/components/TransitIcon";
 import { formatSydneyTime, minutesFromNow } from "@/lib/time";
 
+import { useFavourites } from "@/lib/favourites";
+
 const TICK_MS = 30_000;
 
 export function JourneyCard({ journey }: { journey: Journey }) {
-  const [favourited, setFavourited] = useState(false);
+  const { ids, toggle } = useFavourites();
+  const favourited = ids.includes(journey.id);
+  const [message, setMessage] = useState("");
   const [now, setNow] = useState(() => new Date());
   const [times] = useState(() => {
     const mountTime = new Date();
@@ -31,7 +35,20 @@ export function JourneyCard({ journey }: { journey: Journey }) {
   const actualDeparture = isDelayed
     ? new Date(times.departure.getTime() + (journey.delayMinutes ?? 0) * 60_000)
     : times.departure;
+  const actualArrival = new Date(actualDeparture.getTime() + journey.durationMinutes * 60_000);
   const minutesUntilDeparture = minutesFromNow(actualDeparture, now);
+
+  async function shareJourney() {
+    const text = `Demo journey: ${journey.line}, ${journey.durationMinutes} minutes. Sample fare ${journey.fare}. Not live transport information.`;
+    const url = new URL("/trips", window.location.origin).href;
+    try {
+      if (navigator.share) { await navigator.share({ title: "TransitFlow demo journey", text, url }); setMessage("Journey shared."); }
+      else if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(`${text} ${url}`); setMessage("Journey copied to clipboard."); }
+      else { setMessage("Sharing is unavailable in this browser."); }
+    } catch (error) {
+      if (!(error instanceof Error && error.name === "AbortError")) setMessage("Could not share this journey. Please try again.");
+    }
+  }
 
   return (
     <div
@@ -67,7 +84,7 @@ export function JourneyCard({ journey }: { journey: Journey }) {
             <span className="text-title font-semibold">{formatSydneyTime(times.departure)}</span>
           )}
           <span className="text-foreground/40">&rarr;</span>
-          <span className="text-title font-semibold">{formatSydneyTime(times.arrival)}</span>
+          <span className="text-title font-semibold">{formatSydneyTime(actualArrival)}</span>
         </div>
         <span className="text-small text-foreground/60">{journey.durationMinutes} min</span>
       </div>
@@ -82,15 +99,17 @@ export function JourneyCard({ journey }: { journey: Journey }) {
         <div className="flex items-center gap-1">
           <button
             type="button"
-            aria-label="Share journey"
+            aria-label={`Share ${journey.line} journey`}
+            onClick={shareJourney}
             className="rounded-full p-2 text-foreground/50 transition-transform hover:bg-background-tertiary hover:text-foreground active:scale-90"
           >
             <Share2 strokeWidth={2} size={18} />
           </button>
           <button
             type="button"
-            aria-label="Favourite journey"
-            onClick={() => setFavourited((current) => !current)}
+            aria-label={`${favourited ? "Unsave" : "Save"} ${journey.line} journey`}
+            aria-pressed={favourited}
+            onClick={() => setMessage(toggle(journey.id) ? (favourited ? "Journey removed from saved trips." : "Journey saved on this device.") : "Browser storage is unavailable; this journey could not be saved.")}
             className={`rounded-full p-2 transition-transform hover:bg-background-tertiary active:scale-90 ${
               favourited ? "text-error" : "text-foreground/50 hover:text-foreground"
             }`}
@@ -104,6 +123,7 @@ export function JourneyCard({ journey }: { journey: Journey }) {
           </button>
         </div>
       </div>
+      <p role="status" className="mt-2 text-caption text-foreground/70">{message}</p>
     </div>
   );
 }

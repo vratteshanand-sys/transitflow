@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TransitFlow
 
-## Getting Started
+A Sydney public transport interface prototype built with Next.js, React and Tailwind CSS. The current departure cards, fares, weather and disruption alerts are demonstration data, not live transport information. Use official transport services for real journeys.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Responsive dashboard, alerts, map placeholder, trips and profile pages.
+- Journey cards for trains, metro, buses and light rail, shown in Sydney time.
+- Saved journeys persist in browser storage and appear on the Trips page.
+- Native sharing, with clipboard fallback and clear failure feedback.
+- Keyboard-accessible save buttons and a skip-to-content link.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Favourites stay on the current device/browser and disappear if its storage is cleared. The map and profile are prototypes, with no account service or routing integration.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run and check
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Install with `npm ci`, then use `npm run dev`. `npm run lint` checks source quality and `npm run build` checks a production build. Set `NEXT_PUBLIC_SITE_URL` to the real deployment origin before publishing so metadata points to the correct host.
 
-## Learn More
+## Before connecting live data
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Add a verified transport provider, show when results were fetched, handle missing or stale services, and validate fares and disruptions against that provider. Until then keep the demo notice visible. No paid transport API has been connected.

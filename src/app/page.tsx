@@ -22,7 +22,7 @@ export default function Home() {
         <AlertsSummaryCard />
 
         <div>
-          <h2 className="mb-3 text-subtitle font-semibold">Live departures</h2>
+          <h2 className="mb-3 text-subtitle font-semibold">Demo departures</h2>
           <div className="flex flex-col gap-3">
             {journeys.map((journey) => (
               <JourneyCard key={journey.id} journey={journey} />

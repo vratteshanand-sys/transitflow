@@ -14,16 +14,16 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "TransitFlow — Sydney public transport, live",
+    default: "TransitFlow — Sydney transport prototype",
     template: "%s · TransitFlow",
   },
   description:
-    "Live Sydney train, metro, bus, and light rail departures, disruption alerts, and journey planning in one clean app.",
+    "A Sydney transport interface prototype with sample departures, alerts and fares, plus locally saved journeys.",
   keywords: [
     "Sydney public transport",
     "Sydney train times",
     "NSW transit app",
-    "live departures Sydney",
+    "Sydney transit prototype",
     "Sydney trip planner",
   ],
   manifest: "/manifest.webmanifest",
@@ -41,15 +41,15 @@ export const metadata: Metadata = {
     locale: "en_AU",
     url: siteUrl,
     siteName: "TransitFlow",
-    title: "TransitFlow — Sydney public transport, live",
+    title: "TransitFlow — Sydney transport prototype",
     description:
-      "Live Sydney train, metro, bus, and light rail departures, disruption alerts, and journey planning in one clean app.",
+      "A Sydney transport interface prototype with sample departures, alerts and fares, plus locally saved journeys.",
     images: [{ url: "/icon-512.png", width: 512, height: 512 }],
   },
   twitter: {
     card: "summary",
-    title: "TransitFlow — Sydney public transport, live",
-    description: "Live Sydney transit departures and disruption alerts in one clean app.",
+    title: "TransitFlow — Sydney transport prototype",
+    description: "Explore a Sydney transit prototype using sample departures and alerts.",
     images: ["/icon-512.png"],
   },
   robots: {
@@ -74,7 +74,7 @@ export default function RootLayout({
     applicationCategory: "TravelApplication",
     operatingSystem: "Any (Web, installable PWA)",
     description:
-      "Live Sydney train, metro, bus, and light rail departures, disruption alerts, and journey planning.",
+      "A Sydney transport prototype with sample departures, alerts and journey cards.",
     areaServed: {
       "@type": "City",
       name: "Sydney",
