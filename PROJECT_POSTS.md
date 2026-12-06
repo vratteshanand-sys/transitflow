@@ -1,33 +1,37 @@
-# TransitFlow — separate post drafts
+# TransitFlow — LinkedIn launch draft
 
-These drafts describe the current prototype and verified work. They have not been posted to social media.
+Status: prepared only; not posted. This wording is safe before deployment because it links to source and does not claim the latest version is live.
 
-## LinkedIn
+## Copy-ready post
 
-Public transport information needs to be easy to understand, especially when you are already rushing.
+A search box that looks finished but does nothing is still unfinished.
 
-I have been working on TransitFlow, a Sydney transport interface prototype. This update focuses on the small interactions that make a project more useful: saving a journey, finding it again on the Trips page, and sharing it with someone else.
+I found that in TransitFlow, my Sydney transport interface prototype, and used this update to make the basic interactions work.
 
-Saved journeys now stay on the device after a refresh. I also corrected delayed arrival times and added clearer sharing feedback.
+You can now search the sample routes by line or mode, use Train and Metro shortcuts, manage saved journeys and open map links. The device page also shows how many journeys are saved and lets you clear them with confirmation.
 
-The departures, fares, weather and alerts are sample data. Connecting a verified live transport source is a future step, so I have made the demo status visible throughout the app.
+One detail matters: the departures, fares, weather and alerts are demonstration data. This is not a live journey planner.
 
-As a first-year cybersecurity student, I am learning that being clear about what an app can actually do is part of building trust.
+As a cybersecurity student building with AI assistance, I am learning to look beyond the screen design: does the action work, what data leaves the device, and are the claims clear?
 
-Source: https://github.com/vratteshanand-sys/transitflow
-
-#StudentDeveloper #WebDevelopment #Sydney #React #BuildInPublic
-
-## Instagram
-
-A small update to TransitFlow: journeys you save now stay saved, appear on the Trips page, and can be shared.
-
-It is still a Sydney transport prototype using sample data. This round was about making the basic experience work more clearly and consistently.
+Lint, TypeScript, production build, search tests and HTTP route checks passed. Full browser interaction testing is still pending.
 
 Source: https://github.com/vratteshanand-sys/transitflow
 
-#StudentDeveloper #WebDevelopment #Sydney #React #BuildInPublic
+Which transport-app interaction frustrates you most?
 
-## Suggested visual
+#StudentDeveloper #Nextjs #WebDevelopment #Sydney #BuildInPublic
 
-Use a current app screenshot or a short screen recording of the feature described. Hide private data, tokens and browser account details.
+## Visual sequence
+
+1. Show the visible demo-data notice on the dashboard.
+2. Search metro and show the filtered sample route.
+3. Save a journey and open Trips.
+4. Open device settings and show saved-trip controls.
+5. Open Map and explain that map links are geographic, not live tracking.
+
+Use actual screenshots or a short screen recording. Hide account details and personal data. Do not substitute generated screenshots for evidence.
+
+## Add after deployment verification
+
+Add the exact Vercel production URL returned by the service only after READY status and page/API checks. Do not reuse an old Base44 URL as proof of the new release.

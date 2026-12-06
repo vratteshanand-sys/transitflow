@@ -21,3 +21,7 @@ Install with `npm ci`, then use `npm run dev`. `npm run lint` checks source qual
 ## Before connecting live data
 
 Add a verified transport provider, show when results were fetched, handle missing or stale services, and validate fares and disruptions against that provider. Until then keep the demo notice visible. No paid transport API has been connected.
+
+## Release and deployment preparation
+
+See [RELEASE.md](RELEASE.md) for Vercel configuration, verification results and release limitations. Separate LinkedIn copy and a screenshot sequence are in [PROJECT_POSTS.md](PROJECT_POSTS.md). Deployment configuration is prepared; no new Vercel production release is claimed until its status is verified.
