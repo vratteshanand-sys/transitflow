@@ -28,5 +28,12 @@ export function useFavourites() {
       return true;
     } catch { return false; }
   }
-  return { ids, toggle };
+  function clear() {
+    try {
+      window.localStorage.removeItem(KEY);
+      window.dispatchEvent(new Event(EVENT));
+      return true;
+    } catch { return false; }
+  }
+  return { ids, toggle, clear };
 }

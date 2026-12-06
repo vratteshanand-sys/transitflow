@@ -4,13 +4,15 @@ A Sydney public transport interface prototype built with Next.js, React and Tail
 
 ## Features
 
-- Responsive dashboard, alerts, map placeholder, trips and profile pages.
+- Responsive dashboard, alerts, location/map links, trips and device-settings pages.
+- Working demo-route search by line/mode and train/metro shortcuts.
+- Saved-route count and a confirmed local-data clear action.
 - Journey cards for trains, metro, buses and light rail, shown in Sydney time.
 - Saved journeys persist in browser storage and appear on the Trips page.
 - Native sharing, with clipboard fallback and clear failure feedback.
 - Keyboard-accessible save buttons and a skip-to-content link.
 
-Favourites stay on the current device/browser and disappear if its storage is cleared. The map and profile are prototypes, with no account service or routing integration.
+Favourites stay on the current device/browser and disappear if its storage is cleared. Maps open OpenStreetMap externally; opening the current-location link shares the displayed coordinates with that provider. No account service, live tracking or routing integration is connected.
 
 ## Run and check
 

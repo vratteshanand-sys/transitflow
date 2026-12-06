@@ -51,14 +51,15 @@ export function LocationFinder() {
         Use my location
       </button>
 
+      <p className="mt-3 text-small text-foreground/60">Location is requested only when you press the button. It is not saved or used to generate live services.</p>
       {state.status === "success" && (
-        <p className="mt-3 text-small text-foreground/60">
+        <div className="mt-3 text-small text-foreground/60" role="status"><p>
           {state.latitude.toFixed(5)}, {state.longitude.toFixed(5)} &middot; accurate to ~
           {state.accuracyMetres}m
-        </p>
+        </p><a href={`https://www.openstreetmap.org/?mlat=${state.latitude}&mlon=${state.longitude}#map=16/${state.latitude}/${state.longitude}`} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-primary underline">Open this location in OpenStreetMap</a><p className="mt-2">Opening this link shares these coordinates with OpenStreetMap.</p></div>
       )}
       {state.status === "error" && (
-        <p className="mt-3 text-small text-error">{state.message}</p>
+        <p role="alert" className="mt-3 text-small text-error">{state.message}</p>
       )}
     </div>
   );

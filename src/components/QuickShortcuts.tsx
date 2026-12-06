@@ -1,12 +1,13 @@
+import Link from "next/link";
 import { QUICK_SHORTCUTS } from "@/lib/quickShortcuts";
 
 export function QuickShortcuts() {
   return (
     <div className="flex justify-between gap-2">
-      {QUICK_SHORTCUTS.map(({ label, icon: Icon, className }) => (
-        <button
+      {QUICK_SHORTCUTS.map(({ label, href, icon: Icon, className }) => (
+        <Link
           key={label}
-          type="button"
+          href={href}
           className="group flex flex-col items-center gap-1.5 text-foreground/70 hover:text-foreground"
         >
           <span
@@ -15,7 +16,7 @@ export function QuickShortcuts() {
             <Icon strokeWidth={2} size={22} />
           </span>
           <span className="text-caption font-medium">{label}</span>
-        </button>
+        </Link>
       ))}
     </div>
   );
